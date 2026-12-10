@@ -404,6 +404,86 @@
         "The homepage returned a site-unavailable response. Site-specific tabs and responsive compositions still need accessible rendered evidence and version matching.",
         "System fonts and original neutral styling replace protected or unverified visual assets."
       ]
+    },
+    "notion": {
+      "sourceSha256": "fa9d6e78216d8f3e5d3990709ca2de6bc2e268e945bb94f255fd1bfb15455266",
+      "summary": "A direct homepage observation separates the current blue CTA presentation from the pinned purple secondary palette. The dark-stage recipe repair is an authored renderer correction using historical source colors, not a new official token definition.",
+      "snapshotNotice": "The historical study reports purple primary actions. The homepage observed on 2026-11-08 used blue primary actions; current-site findings are recorded separately below.",
+      "sources": [
+        {
+          "category": "live-observation",
+          "observedAt": "2026-11-08",
+          "method": "Direct public homepage inspected using the local Chrome accessibility tree and a native window screenshot. No DOM/computed-style measurement was available.",
+          "viewport": {
+            "mode": "Normal desktop Chrome window",
+            "cssWidth": null,
+            "cssHeight": null,
+            "devicePixelRatio": null
+          },
+          "state": "Default homepage; hover, focus, pressed and disabled variants not deliberately activated",
+          "limitations": [
+            "Exact colors, font metrics, CSS viewport dimensions and device pixel ratio were not measured; the native screenshot image was 2940 \u00d7 1670 pixels, including browser chrome.",
+            "No mobile layout or interactive-state measurements. Different release, template, theme, locale or experiment may explain the difference from the older secondary analysis; a complete redesign is not established.",
+            "Screenshot was reviewed during the session, not stored as a repository asset. No logos, images, fonts, site code or protected assets were copied."
+          ],
+          "id": "notion-desktop-visual-2026-11-08",
+          "url": "https://www.notion.com/",
+          "title": "Notion homepage desktop visual observation",
+          "scope": "Navigation and hero action hierarchy on the public homepage, separate from the imported historical recipe sheet.",
+          "theme": "White hero with dark text; default US presentation; no theme setting changed",
+          "findings": [
+            "The hero used a white canvas with dark headline text and a lavender treatment around one headline word.",
+            "Both navigation and hero showed a blue Get Notion free action; Request a demo used a pale-blue secondary treatment.",
+            "The pinned analysis's primary #5645d4 (purple) is not evidence for the current observed blue CTA. No replacement hex value is inferred from pixels."
+          ]
+        }
+      ],
+      "specimens": [],
+      "gaps": [
+        "Current-site CSS tokens, dimensions, font metrics and interaction states remain unmeasured. No current-site specimen is fabricated from this qualitative observation.",
+        "The pinned Notion transparent-border ambiguity remains unresolved; this stage correction does not resolve or rewrite that property.",
+        "Historical recipe ordering remains the source order; there is not enough evidence to claim current website sequence."
+      ]
+    },
+    "cursor": {
+      "sourceSha256": "a3db9b3019dc2f514fdee7cd0ca0a5232c0bd0119e23178e8eebaf6916258d9d",
+      "summary": "A direct homepage observation separates the current dark presentation and off-white download CTAs from the older light-canvas, orange-accent secondary palette. No historical values are rewritten.",
+      "snapshotNotice": "This historical study uses a light canvas and orange accent. The homepage observed on 2026-11-08 opened dark with off-white download actions; current-site findings are separate below.",
+      "sources": [
+        {
+          "category": "live-observation",
+          "observedAt": "2026-11-08",
+          "method": "Direct public homepage inspected using the local Chrome accessibility tree and a native window screenshot. No DOM/computed-style measurement was available.",
+          "viewport": {
+            "mode": "Normal desktop Chrome window",
+            "cssWidth": null,
+            "cssHeight": null,
+            "devicePixelRatio": null
+          },
+          "state": "Default homepage; hover, focus, pressed and disabled variants not deliberately activated",
+          "limitations": [
+            "Exact colors, font metrics, CSS viewport dimensions and device pixel ratio were not measured; the native screenshot image was 2940 \u00d7 1670 pixels, including browser chrome.",
+            "No mobile layout or interactive-state measurements. Different release, template, theme, locale or experiment may explain the difference from the older secondary analysis; a complete redesign is not established.",
+            "Screenshot was reviewed during the session, not stored as a repository asset. No logos, images, fonts, site code or protected assets were copied."
+          ],
+          "id": "cursor-desktop-visual-2026-11-08",
+          "url": "https://cursor.com/",
+          "title": "Cursor homepage desktop visual observation",
+          "scope": "Public homepage navigation, hero action hierarchy and available theme controls, not the authenticated editor UI.",
+          "theme": "Observed dark/default presentation; footer offered System, Light and Dark controls; no theme option changed",
+          "findings": [
+            "The observed homepage used a near-black warm canvas and light text.",
+            "Navigation Download and hero Download for macOS actions were off-white filled pills. Request demo was a darker secondary pill.",
+            "The pinned analysis maps primary #f54e00 (orange) and canvas #f7f7f4 (light). Those historical values are not evidence that the currently observed dark homepage uses orange primary CTAs.",
+            "The footer exposed System theme, Light theme and Dark theme controls. The active preference was not measured, so dark presentation alone does not establish a source-data error or removal of the light theme."
+          ]
+        }
+      ],
+      "specimens": [],
+      "gaps": [
+        "Exact live-site colors, shape metrics, typography, active theme preference and theme persistence remain unmeasured.",
+        "No light-mode, mobile, hover, focus, pressed or disabled observations. Do not replace the imported light palette with guessed dark tokens."
+      ]
     }
   }
 }

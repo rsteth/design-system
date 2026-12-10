@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "description": "Explicitly reviewed source-derived specimen stages. These authored wrappers do not change historical recipe declarations or claim current-site fidelity.",
+  "studies": {
+    "notion": {
+      "sourceSha256": "fa9d6e78216d8f3e5d3990709ca2de6bc2e268e945bb94f255fd1bfb15455266",
+      "recipes": {
+        "button-on-dark": {
+          "canvasSourcePath": "colors.brand-navy",
+          "inkSourcePath": "colors.on-dark",
+          "reviewedAt": "2026-11-08",
+          "reason": "The recipe name explicitly calls for an on-dark context. The shared white stage concealed this white control or its white text. Use the pinned analysis's navy background and on-dark foreground as an authored display wrapper; leave all specimen properties unchanged."
+        },
+        "button-secondary-on-dark": {
+          "canvasSourcePath": "colors.brand-navy",
+          "inkSourcePath": "colors.on-dark",
+          "reviewedAt": "2026-11-08",
+          "reason": "The recipe name explicitly calls for an on-dark context. The shared white stage concealed this white control or its white text. Use the pinned analysis's navy background and on-dark foreground as an authored display wrapper; leave all specimen properties unchanged."
+        }
+      }
+    }
+  }
+}

@@ -26475,7 +26475,36 @@
       },
       "normalization": "structured",
       "supplementalSpecimens": 0,
-      "supplementalSources": [],
+      "supplementalSources": [
+        {
+          "category": "live-observation",
+          "observedAt": "2026-11-08",
+          "method": "Direct public homepage inspected using the local Chrome accessibility tree and a native window screenshot. No DOM/computed-style measurement was available.",
+          "viewport": {
+            "mode": "Normal desktop Chrome window",
+            "cssWidth": null,
+            "cssHeight": null,
+            "devicePixelRatio": null
+          },
+          "state": "Default homepage; hover, focus, pressed and disabled variants not deliberately activated",
+          "limitations": [
+            "Exact colors, font metrics, CSS viewport dimensions and device pixel ratio were not measured; the native screenshot image was 2940 × 1670 pixels, including browser chrome.",
+            "No mobile layout or interactive-state measurements. Different release, template, theme, locale or experiment may explain the difference from the older secondary analysis; a complete redesign is not established.",
+            "Screenshot was reviewed during the session, not stored as a repository asset. No logos, images, fonts, site code or protected assets were copied."
+          ],
+          "id": "cursor-desktop-visual-2026-11-08",
+          "url": "https://cursor.com/",
+          "title": "Cursor homepage desktop visual observation",
+          "scope": "Public homepage navigation, hero action hierarchy and available theme controls, not the authenticated editor UI.",
+          "theme": "Observed dark/default presentation; footer offered System, Light and Dark controls; no theme option changed",
+          "findings": [
+            "The observed homepage used a near-black warm canvas and light text.",
+            "Navigation Download and hero Download for macOS actions were off-white filled pills. Request demo was a darker secondary pill.",
+            "The pinned analysis maps primary #f54e00 (orange) and canvas #f7f7f4 (light). Those historical values are not evidence that the currently observed dark homepage uses orange primary CTAs.",
+            "The footer exposed System theme, Light theme and Dark theme controls. The active preference was not measured, so dark presentation alone does not establish a source-data error or removal of the light theme."
+          ]
+        }
+      ],
       "recipeCount": 25,
       "recoveredProperties": 0,
       "unsupportedProperties": 0,
@@ -77912,7 +77941,35 @@
       },
       "normalization": "structured",
       "supplementalSpecimens": 0,
-      "supplementalSources": [],
+      "supplementalSources": [
+        {
+          "category": "live-observation",
+          "observedAt": "2026-11-08",
+          "method": "Direct public homepage inspected using the local Chrome accessibility tree and a native window screenshot. No DOM/computed-style measurement was available.",
+          "viewport": {
+            "mode": "Normal desktop Chrome window",
+            "cssWidth": null,
+            "cssHeight": null,
+            "devicePixelRatio": null
+          },
+          "state": "Default homepage; hover, focus, pressed and disabled variants not deliberately activated",
+          "limitations": [
+            "Exact colors, font metrics, CSS viewport dimensions and device pixel ratio were not measured; the native screenshot image was 2940 × 1670 pixels, including browser chrome.",
+            "No mobile layout or interactive-state measurements. Different release, template, theme, locale or experiment may explain the difference from the older secondary analysis; a complete redesign is not established.",
+            "Screenshot was reviewed during the session, not stored as a repository asset. No logos, images, fonts, site code or protected assets were copied."
+          ],
+          "id": "notion-desktop-visual-2026-11-08",
+          "url": "https://www.notion.com/",
+          "title": "Notion homepage desktop visual observation",
+          "scope": "Navigation and hero action hierarchy on the public homepage, separate from the imported historical recipe sheet.",
+          "theme": "White hero with dark text; default US presentation; no theme setting changed",
+          "findings": [
+            "The hero used a white canvas with dark headline text and a lavender treatment around one headline word.",
+            "Both navigation and hero showed a blue Get Notion free action; Request a demo used a pale-blue secondary treatment.",
+            "The pinned analysis's primary #5645d4 (purple) is not evidence for the current observed blue CTA. No replacement hex value is inferred from pixels."
+          ]
+        }
+      ],
       "recipeCount": 50,
       "recoveredProperties": 3,
       "unsupportedProperties": 1,
@@ -78216,7 +78273,23 @@
               "status": "Rendered",
               "line": 202
             }
-          ]
+          ],
+          "previewContext": {
+            "classification": "authored-preview-context",
+            "reviewedAt": "2026-11-08",
+            "reason": "The recipe name explicitly calls for an on-dark context. The shared white stage concealed this white control or its white text. Use the pinned analysis's navy background and on-dark foreground as an authored display wrapper; leave all specimen properties unchanged.",
+            "canvas": {
+              "value": "#0a1530",
+              "sourcePath": "colors.brand-navy",
+              "line": 11
+            },
+            "ink": {
+              "value": "#ffffff",
+              "sourcePath": "colors.on-dark",
+              "line": 49
+            },
+            "style": "--preview-canvas:#0a1530;--preview-ink:#ffffff;--preview-focus:#ffffff"
+          }
         },
         {
           "name": "button-secondary-on-dark",
@@ -78286,7 +78359,23 @@
               "status": "Rendered",
               "line": 209
             }
-          ]
+          ],
+          "previewContext": {
+            "classification": "authored-preview-context",
+            "reviewedAt": "2026-11-08",
+            "reason": "The recipe name explicitly calls for an on-dark context. The shared white stage concealed this white control or its white text. Use the pinned analysis's navy background and on-dark foreground as an authored display wrapper; leave all specimen properties unchanged.",
+            "canvas": {
+              "value": "#0a1530",
+              "sourcePath": "colors.brand-navy",
+              "line": 11
+            },
+            "ink": {
+              "value": "#ffffff",
+              "sourcePath": "colors.on-dark",
+              "line": 49
+            },
+            "style": "--preview-canvas:#0a1530;--preview-ink:#ffffff;--preview-focus:#ffffff"
+          }
         },
         {
           "name": "button-ghost",

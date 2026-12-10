@@ -5,3 +5,6 @@
 
 /* Study chrome is local to this document and cannot style the workbench parent. */
 button,input,select{color:inherit}.sheet-header{border-top:3px solid var(--sheet-accent)}.sheet-header .edition{color:var(--sheet-link)}.palette-mapping{padding-left:20px}.palette-mapping li{margin:8px 0}.method h2{font-size:1rem;margin-top:22px}.sample:focus-visible{outline-color:var(--sheet-focus)!important}.filters button:hover{border-color:var(--sheet-ink)}
+
+/* Reviewed stage context is authored; inline sample declarations remain historical evidence. */
+.preview[data-preview-context]{background:var(--preview-canvas);color:var(--preview-ink)}.preview[data-preview-context] .sample:focus-visible{outline-color:var(--preview-focus)!important}.preview-context-note{padding:0 18px;font-size:.72rem;color:var(--sheet-muted)}.snapshot-notice{border-left:3px solid var(--sheet-link);padding-left:12px;font-size:.85rem}

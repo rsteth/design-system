@@ -128,6 +128,7 @@ export async function generate({source,check=false,destination=root}={}) {
   const prose=await optional(join(root,'tooling/reference-prose-normalizations.json'),{studies:{}});
   const recoveries=await optional(join(root,'tooling/reference-source-recoveries.json'),{studies:{}});
   const supplements=await optional(join(root,'registry/reference-supplements.json'),{studies:{}});
+  const previewContexts=await optional(join(root,'tooling/reference-preview-contexts.json'),{studies:{}});
   const sheetReports=[];
   const collections=[];
   for(const sourcePath of names) {
@@ -146,7 +147,7 @@ export async function generate({source,check=false,destination=root}={}) {
     const fixtures=(specimen?.fixtures??[]).map(f=>({id:slugify(f.id),title:f.title,section:f.kind,url:normalizeSpecimenRoute(f.route),description:'Original neutral specimen inferred from unverified secondary analysis; not a branded reproduction.'}));
     const recovery=recoveries.studies[slug];
     if(recovery)for(const [path,item]of Object.entries(recovery.recoveries)){if(!Number.isInteger(item.supportingLine)||item.supportingLine<1||!item.supportingText||item.classification!=='secondary-source-recovery'||text.split('\n')[item.supportingLine-1]!==item.supportingText)throw new Error('Recovery supporting text mismatch: '+slug+'/'+path);}
-    const sheet=compileSheet(study,parsed.evidence,prose.studies[slug],recovery,supplements.studies[slug]);
+    const sheet=compileSheet(study,parsed.evidence,prose.studies[slug],recovery,supplements.studies[slug],previewContexts.studies[slug]);
     add(`collections/reference-sheets/${slug}/index.html`,sheet.html);
     add(`collections/reference-sheets/${slug}/patterns.html`,sheet.patternsHTML);
     sheetReports.push(sheet.report);

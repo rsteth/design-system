@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {validateSupplement,safeEvidenceURL} from '../tooling/reference-supplements.mjs';
 const read=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
-test('three dated supplements preserve category, method, scope and original snapshots',async()=>{
+test('five dated supplements preserve category, method, scope and original snapshots',async()=>{
  const config=JSON.parse(await read('registry/reference-supplements.json'));
- assert.deepEqual(Object.keys(config.studies).sort(),['ibm','runwayml','sap']);
+ assert.deepEqual(Object.keys(config.studies).sort(),['cursor','ibm','notion','runwayml','sap']);
  for(const [slug,supplement]of Object.entries(config.studies)){
   const study=JSON.parse(await read(`collections/reference/${slug}/study.json`));validateSupplement(supplement,study);assert.equal(supplement.sourceSha256,study.source.sha256);
-  const html=await read(`collections/reference-sheets/${slug}/index.html`);assert.match(html,/New evidence, separate from the snapshot/);assert.match(html,/Current page text · not visually measured/);assert.match(html,/Official documentation/);assert.doesNotMatch(html,/<iframe|<img|@font-face/);
+  const html=await read(`collections/reference-sheets/${slug}/index.html`);assert.match(html,/New evidence, separate from the snapshot/);if(['notion','cursor'].includes(slug)){assert.match(html,/snapshot-notice/);assert.match(html,/Rendered website observation/);assert.equal(supplement.specimens.length,0);assert.equal(supplement.sources[0].viewport.cssWidth,null);}else{assert.match(html,/Current page text · not visually measured/);assert.match(html,/Official documentation/);}assert.doesNotMatch(html,/<iframe|<img|@font-face/);
  }
  assert.equal(config.studies.ibm.specimens.length,9);assert.equal(config.studies.sap.specimens.length,1);assert.equal(config.studies.runwayml.specimens.length,1);
  const html=await read('collections/reference-sheets/ibm/index.html');assert.equal((html.match(/class="supplement-sample"/g)??[]).length,9);assert.match(html,/not evidence that the IBM marketing site uses/);
