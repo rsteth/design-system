@@ -165,6 +165,12 @@ export function mountWorkbench(container, options = {}) {
   let tokenFilter = '', collectionFilter = '', disposed = false;
   let cleanup = [], drawnSignature = '', entered;
   const clear = () => { cleanup.forEach(fn => fn()); cleanup = []; };
+  // Touch browsers (iOS Safari) open a native picker whenever a select receives focus, even from script.
+  // Remember how the last interaction began so a touch-driven change is not handed back to a picker.
+  let touchInput = false;
+  const listening = new AbortController();
+  container.addEventListener('pointerdown', event => { touchInput = event.pointerType === 'touch' || event.pointerType === 'pen'; }, { capture: true, signal: listening.signal });
+  container.addEventListener('keydown', () => { touchInput = false; }, { capture: true, signal: listening.signal });
   /** Apply a state change and re-render at once. A re-render replaces the control that caused it,
    *  so that control gets focus back. Updates stay synchronous: hosts and tests may read the result immediately. */
   function update(change, focusKey) {
@@ -550,9 +556,10 @@ export function mountWorkbench(container, options = {}) {
     const indicator = shell.querySelector('.wb-nav-current'), indicatorNow = indicator?.getBoundingClientRect();
     // Distance from the previous section's indicator, for a skin that slides it into place.
     if (indicatorWas?.height && indicatorNow?.height) indicator.style.setProperty('--wb-nav-shift', `${indicatorWas.top - indicatorNow.top}px`);
-    if (focusKey) [...shell.querySelectorAll('[data-wb-focus]')].find(node => node.dataset.wbFocus === focusKey && !node.disabled)?.focus({ preventScroll: true });
+    const target = focusKey ? [...shell.querySelectorAll('[data-wb-focus]')].find(node => node.dataset.wbFocus === focusKey && !node.disabled) : undefined;
+    if (target && !(touchInput && target.tagName === 'SELECT')) target.focus({ preventScroll: true });
   }
   render();
-  return { setSkin(next) { if (disposed) return; skin = skinName(next); const shell = container.querySelector('.wb-shell'); if (shell) shell.dataset.wbSkin = skin; }, destroy() { clear(); disposed = true; container.replaceChildren(); }, setCollections(next) { collections = orderedCollections(next); if (!current()) selected = collections[0]?.id; render(); },
+  return { setSkin(next) { if (disposed) return; skin = skinName(next); const shell = container.querySelector('.wb-shell'); if (shell) shell.dataset.wbSkin = skin; }, destroy() { clear(); listening.abort(); disposed = true; container.replaceChildren(); }, setCollections(next) { collections = orderedCollections(next); if (!current()) selected = collections[0]?.id; render(); },
     showCollection(id) { if (disposed || id === selected || !collections.some(item => item.id === id)) return; update(() => { selected = id; fixtureID = undefined; tokenFilter = ''; collectionFilter = ''; options.onCollectionChange?.(id); }); } };
 }
