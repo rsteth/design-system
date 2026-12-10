@@ -64,7 +64,23 @@ try {
     await page.goto(base + '/apps/studio/?section=foundations&collection=' + id + (id.startsWith('reference-') ? '&library=references' : ''));
     await page.getByRole('heading', { name: 'Color', exact: true }).waitFor();
     assert.equal(await page.getByRole('heading', { name: 'Color', exact: true }).count(), 1);
-    if (id === 'reads') { assert.equal(await page.locator('.wb-radius-diagram').count(), 4); assert.equal(await page.locator('.wb-length-diagram').count(), 1); assert.equal(await page.locator('.wb-motion-preview').count(), 1); }
+    if (id === 'reads') {
+      // Reads owns its token snapshot and it grows, so derive each dimension token's preview from the snapshot
+      // instead of pinning counts: durations play motion, radius names get a corner, font sizes "Aa", other lengths a bar.
+      const readsTokens = JSON.parse(await readFile(resolve(root, 'registry/apps/reads/tokens.json'), 'utf8')).modes[0].tokens;
+      const expectedKind = (name, value) => {
+        if (/^(?:\d+(?:\.\d+)?|\.\d+)m?s$/i.test(value)) return 'motion';
+        if (!/^-?(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|ch|ex|cm|mm|q|in|pt|pc)$/i.test(value)) return 'none';
+        if (/(?:^|\.)(?:radius|radii|rounded)(?:\.|$)|borderradius/i.test(name)) return 'radius';
+        if (/(?:^|[.-])font[.-]?size(?:[.-]|$)|(?:^|[.-])type(?:ography)?[.-]size(?:[.-]|$)/i.test(name)) return 'font-size';
+        return 'length';
+      };
+      const expected = Object.fromEntries(Object.entries(readsTokens).filter(([, token]) => token.type === 'dimension').map(([name, token]) => [name, expectedKind(name, String(token.value))]));
+      const rendered = Object.fromEntries(await page.locator('.wb-token-card[data-token-name]').evaluateAll((cards, names) => cards.filter(card => names.includes(card.dataset.tokenName)).map(card => [card.dataset.tokenName,
+        card.querySelector('.wb-motion-preview') ? 'motion' : card.querySelector('.wb-radius-diagram') ? 'radius' : card.querySelector('.wb-font-size-diagram') ? 'font-size' : card.querySelector('.wb-length-diagram') ? 'length' : 'none']), Object.keys(expected)));
+      assert.deepEqual(rendered, expected);
+      for (const kind of ['radius', 'length', 'motion']) assert.ok(Object.values(expected).includes(kind), 'Reads should still exercise ' + kind + ' previews');
+    }
     if (id === 'bandit') {
       assert.equal(await page.locator('.wb-font-preview').count(), 3);
       const headingFont = await page.locator('[data-token-name="font.heading"] .wb-font-preview').evaluate(n => ({actual:getComputedStyle(n).fontFamily, expected:(()=>{const probe=document.createElement('span');probe.style.fontFamily=n.closest('.wb-token-card').querySelector('.wb-token-value').textContent;document.body.append(probe);const value=getComputedStyle(probe).fontFamily;probe.remove();return value;})()}));
