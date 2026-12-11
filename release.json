@@ -5,12 +5,12 @@
     "browser": "157.0.8103.80"
   },
   "schemaVersion": 1,
-  "createdAt": "2026-11-22T18:39:17.905Z",
+  "createdAt": "2026-12-11T23:40:38Z",
   "status": "local-candidate-not-published",
   "licenseGaps": [],
   "focusEpub": "fixture-only",
   "base": "/design-system/",
-  "fixtureCount": 215,
+  "fixtureCount": 216,
   "source": {
     "designSystem": {
       "repository": "https://github.com/rsteth/design-system.git",
@@ -60,8 +60,8 @@
     },
     {
       "path": "BUNDLED-DEPENDENCIES.json",
-      "bytes": 2137,
-      "sha256": "ff5df17aa61039e9444c24077326a11b516f9f160affb1ecf2caef6a51d7aeca"
+      "bytes": 2296,
+      "sha256": "7b28c48cf52397da01418b55307e47e8fb1bc8620348d4d0886429a6b5c9182d"
     },
     {
       "path": "LICENSE",
@@ -76,7 +76,7 @@
     {
       "path": "RELEASE-NOTES.html",
       "bytes": 2609,
-      "sha256": "54d1f99e9f77f9402c3723c06fa4aab51b4f63000e568f62ed6f30fa6b311de6"
+      "sha256": "daef2713ba478c5816432cf916806a0166cc278d918627374a21f4d11256ce0d"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -5544,29 +5544,14 @@
       "sha256": "16ffb2a2c758591c6ce9a3f96f1e29adfd973df672328bf514016dfde10428cc"
     },
     {
-      "path": "previews/great-circle/assets/workbench-DT9YMVnv.css",
-      "bytes": 60060,
-      "sha256": "75b1d94de157476f59fe51082c8f6f723effd850bb338fc25a1d41ec73c3dcdc"
-    },
-    {
-      "path": "previews/great-circle/assets/workbench-nIY1qdlI.js",
-      "bytes": 462187,
-      "sha256": "eee73d76441b034157eaf1ee52b1eb10ee2bbe99fc2e02a62bd8b8200277a04d"
-    },
-    {
       "path": "previews/great-circle/assets/worker-C8rNlveS.js",
       "bytes": 24447,
       "sha256": "d336ffa342e560d281c1f36db82e7a572e04ee142897e864959fb983c0fe6fc6"
     },
     {
-      "path": "previews/great-circle/workbench/circle.svg",
-      "bytes": 1061,
-      "sha256": "42a51977323b52fda3d7543e50ce4eaa0cf6d4724a3742f4c00d55e6ea296341"
-    },
-    {
       "path": "previews/great-circle/workbench/index.html",
-      "bytes": 1234,
-      "sha256": "4628add4ffd2953dd42e481377fa6b4b75395b167de528cab24c3a62c2052a74"
+      "bytes": 635,
+      "sha256": "452d5374ff4b777f8b00371b13844559ee26d3f3e95d7e78a285ba1f1c1b33bf"
     },
     {
       "path": "previews/reads/app.js",
@@ -6555,18 +6540,18 @@
     },
     {
       "path": "registry/apps/great-circle/collection.json",
-      "bytes": 15696,
-      "sha256": "6dec34df46fa627b2eb7b3933534a38807a8d1b538a6adf50d30192ca2f3947b"
+      "bytes": 14237,
+      "sha256": "941a117298c3114c38b8f188ce5ccdbabe5b62d4ec5394d7e790451188ddf9fa"
     },
     {
       "path": "registry/apps/great-circle/inventory.json",
-      "bytes": 12002,
-      "sha256": "a5fa3f7e36d78c16d1ee802a7e3ad0064b54ed8ba42ce28e257229504499fca4"
+      "bytes": 13861,
+      "sha256": "21e65b46b6ba37ae5d9e569f762bca816e3f222c864496b888eff038e7a57894"
     },
     {
       "path": "registry/apps/great-circle/tokens.json",
-      "bytes": 8219,
-      "sha256": "1ff86a3f92bbe4b58a500ced27c54481c432965066b89d19ce06b23f5a291910"
+      "bytes": 6738,
+      "sha256": "b566dc36a3ee2045e3e12d66028daf9c197874758e0ae5e4eaecc4eed035d7a2"
     },
     {
       "path": "registry/apps/reads/collection.json",
@@ -6620,8 +6605,8 @@
     },
     {
       "path": "registry/guides/great-circle/design-system.md",
-      "bytes": 8241,
-      "sha256": "3d044da7ed2a5a76cddbbcf727d0f01886d8c008f2467b618deb25440787792d"
+      "bytes": 7713,
+      "sha256": "683668dc7ac1d3a936e51820a3616b2700c1afd4011f8c4961ed9682da4d034d"
     },
     {
       "path": "registry/guides/reads/design-system.md",
@@ -7097,6 +7082,65 @@
       "path": "templates/blank/README.md",
       "bytes": 2028,
       "sha256": "cbfb4bab1290768426fb5c73a06f4e93687df2a2bfbfd9b4752973875df3b0df"
+    },
+    {
+      "path": "licenses/@fontsource-variable__jost@5.3.0/LICENSE",
+      "bytes": 4497,
+      "sha256": "536533cad95838e13777663c4109b802aa662ef1ef285337f0c7f51d35682fdc"
+    },
+    {
+      "path": "previews/great-circle/assets/jost-cyrillic-wght-italic-BC0WGFb7.woff2",
+      "bytes": 11924,
+      "sha256": "013098b0c5cd02ba9df0f917d2f9131c0c1ed2552ec878b56e5ad3c41691f734"
+    },
+    {
+      "path": "previews/great-circle/assets/jost-cyrillic-wght-normal-CjwCQKo9.woff2",
+      "bytes": 10140,
+      "sha256": "732ac61fdb7b964d3edfe40fe4a96aba1d1e34c349aebf0353118f8bda4aabdb"
+    },
+    {
+      "path": "previews/great-circle/assets/jost-latin-ext-wght-italic-DU2jD5Pk.woff2",
+      "bytes": 19436,
+      "sha256": "11391200629cbca418e8725426a9b8b3487de41079ad0425597b7ef6a34e3d27"
+    },
+    {
+      "path": "previews/great-circle/assets/jost-latin-ext-wght-normal-BDUtSsKd.woff2",
+      "bytes": 17104,
+      "sha256": "312ef2b80cefd8d6fd0e8553536862e7103f80be117a5aeba333dac68e4c0a6a"
+    },
+    {
+      "path": "previews/great-circle/assets/jost-latin-wght-italic-b6W-FdEu.woff2",
+      "bytes": 30700,
+      "sha256": "0cadc07f42c10553256ae8fd50fe5eb8b09afe79443f68f50a977fdfc8d25ea8"
+    },
+    {
+      "path": "previews/great-circle/assets/jost-latin-wght-normal-ObQm3Zd1.woff2",
+      "bytes": 26576,
+      "sha256": "7726a5cd6f3c0e876c028ea2a643d45f7aad4b0f164b70966c669f4a4668f4b9"
+    },
+    {
+      "path": "previews/great-circle/assets/workbench-DUcJB7fZ.js",
+      "bytes": 469156,
+      "sha256": "31afba9d1bc2c8efa3331c2cb5c4379f6f28ed66ace0508fb501ceea017ca82d"
+    },
+    {
+      "path": "previews/great-circle/assets/workbench-OuyAszhy.css",
+      "bytes": 60106,
+      "sha256": "7580aec149b663db353b1f383b7117763fcad2a66670d6bbe24b81f9a741565b"
+    },
+    {
+      "path": "registry/apps/great-circle/public-guide.md",
+      "bytes": 659,
+      "sha256": "57b467dbeb7ee266ef95ff05069f820d7a4a47edc222c3b26b669a161d5a9c39"
     }
-  ]
+  ],
+  "greatCircleVerification": {
+    "status": "passed",
+    "fixtures": 23,
+    "studioCases": 46,
+    "releaseFixtureCases": 432,
+    "referenceViews": 85,
+    "sourceTests": 210,
+    "sandbox": "allow-scripts"
+  }
 }

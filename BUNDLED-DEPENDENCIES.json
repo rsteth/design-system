@@ -117,5 +117,12 @@
     "files": [
       "licenses/leaflet@1.9.4/LICENSE"
     ]
+  },
+  {
+    "id": "@fontsource-variable/jost@5.3.0",
+    "license": "OFL-1.1",
+    "files": [
+      "licenses/@fontsource-variable__jost@5.3.0/LICENSE"
+    ]
   }
 ]
