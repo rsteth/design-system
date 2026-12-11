@@ -4,17 +4,7 @@
   "title": "Great Circle",
   "kind": "app",
   "renderer": "react",
-  "summary": "Production UI inventory with deterministic offline planner, route, search and control scenarios.",
-  "direction": {
-    "status": "draft",
-    "product": "Plans a loop route on the map that stays as close as it can to a circle of the radius you choose.",
-    "character": "practical, outdoorsy, precise",
-    "world": "A paper trail map on a table: cream sheet, a moss green line and a rust start marker.",
-    "moments": [
-      "The route drawn on the map, with its handles"
-    ],
-    "signature": "The rust start marker against the green route."
-  },
+  "summary": "The violet and volt redesign: landing, planner and offline component fixtures.",
   "tokens": "tokens.json",
   "themes": [
     "light",
@@ -22,8 +12,12 @@
   ],
   "source": {
     "repository": "https://github.com/rsteth/great_circle",
-    "revision": "f84c7f80dbd115da710fca04e3267e4c96709442",
-    "path": "."
+    "revision": null,
+    "path": ".",
+    "withheldRevisions": [
+      "revision"
+    ],
+    "publicVersion": "0.1.0"
   },
   "provenance": {
     "status": "author-owned",
@@ -35,22 +29,31 @@
   },
   "fixtures": [
     {
-      "id": "appearance",
-      "title": "Appearance",
-      "section": "components",
-      "url": "http://127.0.0.1:5187/workbench/",
-      "description": "Actual production UI; synthetic routes, offline grid tiles and search responses. Interactive state transitions are documented in workbench/COVERAGE.md. Use the real controls to enter states; see workbench/COVERAGE.md.",
+      "id": "landing",
+      "title": "Landing",
+      "section": "screens",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=landing",
       "states": [
         "light",
         "dark",
-        "four palettes",
+        "desktop",
+        "mobile"
+      ],
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls."
+    },
+    {
+      "id": "appearance",
+      "title": "Appearance",
+      "section": "components",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=appearance",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
+      "states": [
+        "light",
+        "dark",
+        "accessibility palettes",
         "dialog open",
         "keyboard focus",
         "dismiss",
-        "reopen",
-        "blocked storage",
-        "OS theme",
-        "eight theme/palette combinations",
         "desktop",
         "mobile"
       ]
@@ -59,8 +62,8 @@
       "id": "number",
       "title": "Numeric input",
       "section": "components",
-      "url": "http://127.0.0.1:5187/workbench/?fixture=number",
-      "description": "Actual production UI; synthetic routes, offline grid tiles and search responses. Interactive state transitions are documented in workbench/COVERAGE.md. Use the real controls to enter states; see workbench/COVERAGE.md.",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=number",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
       "states": [
         "default",
         "invalid",
@@ -73,8 +76,8 @@
       "id": "radius",
       "title": "Radius editor",
       "section": "components",
-      "url": "http://127.0.0.1:5187/workbench/?fixture=radius",
-      "description": "Actual production UI; synthetic routes, offline grid tiles and search responses. Interactive state transitions are documented in workbench/COVERAGE.md. Use the real controls to enter states; see workbench/COVERAGE.md.",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=radius",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
       "states": [
         "default",
         "editing",
@@ -90,8 +93,8 @@
       "id": "disabled",
       "title": "Disabled radius",
       "section": "components",
-      "url": "http://127.0.0.1:5187/workbench/?fixture=disabled",
-      "description": "Actual production UI; synthetic routes, offline grid tiles and search responses. Interactive state transitions are documented in workbench/COVERAGE.md. Use the real controls to enter states; see workbench/COVERAGE.md.",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=disabled",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
       "states": [
         "default",
         "editing",
@@ -107,8 +110,8 @@
       "id": "planner",
       "title": "Empty planner",
       "section": "screens",
-      "url": "http://127.0.0.1:5187/workbench/?fixture=planner",
-      "description": "Actual production UI; synthetic routes, offline grid tiles and search responses. Interactive state transitions are documented in workbench/COVERAGE.md. Use the real controls to enter states; see workbench/COVERAGE.md.",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=planner",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
       "states": [
         "desktop sidebar",
         "mobile drawer",
@@ -133,8 +136,8 @@
       "id": "route",
       "title": "Route and metrics",
       "section": "screens",
-      "url": "http://127.0.0.1:5187/workbench/?fixture=route",
-      "description": "Actual production UI; synthetic routes, offline grid tiles and search responses. Interactive state transitions are documented in workbench/COVERAGE.md. Use the real controls to enter states; see workbench/COVERAGE.md.",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=route",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
       "states": [
         "offline tiles",
         "circle guide",
@@ -168,8 +171,8 @@
       "id": "larger",
       "title": "Larger-loop warning",
       "section": "screens",
-      "url": "http://127.0.0.1:5187/workbench/?fixture=larger",
-      "description": "Actual production UI; synthetic routes, offline grid tiles and search responses. Interactive state transitions are documented in workbench/COVERAGE.md. Use the real controls to enter states; see workbench/COVERAGE.md.",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=larger",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
       "states": [
         "offline tiles",
         "circle guide",
@@ -202,8 +205,8 @@
       "id": "error",
       "title": "Service error",
       "section": "screens",
-      "url": "http://127.0.0.1:5187/workbench/?fixture=error",
-      "description": "Actual production UI; synthetic routes, offline grid tiles and search responses. Interactive state transitions are documented in workbench/COVERAGE.md. Use the real controls to enter states; see workbench/COVERAGE.md.",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=error",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
       "states": [
         "empty",
         "populated",
@@ -220,8 +223,8 @@
       "id": "loading",
       "title": "Generation and cancellation",
       "section": "patterns",
-      "url": "http://127.0.0.1:5187/workbench/?fixture=loading",
-      "description": "Actual production UI; synthetic routes, offline grid tiles and search responses. Interactive state transitions are documented in workbench/COVERAGE.md. Use the real controls to enter states; see workbench/COVERAGE.md.",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=loading",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
       "states": [
         "pending",
         "cancel",
@@ -244,8 +247,8 @@
       "id": "settings",
       "title": "Mobile route settings",
       "section": "patterns",
-      "url": "http://127.0.0.1:5187/workbench/?fixture=settings",
-      "description": "Actual production UI; synthetic routes, offline grid tiles and search responses. Interactive state transitions are documented in workbench/COVERAGE.md. Use the real controls to enter states; see workbench/COVERAGE.md.",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=settings",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
       "states": [
         "desktop sidebar",
         "mobile drawer",
@@ -260,8 +263,8 @@
       "id": "coordinates",
       "title": "Coordinate validation",
       "section": "patterns",
-      "url": "http://127.0.0.1:5187/workbench/?fixture=coordinates",
-      "description": "Actual production UI; synthetic routes, offline grid tiles and search responses. Interactive state transitions are documented in workbench/COVERAGE.md. Use the real controls to enter states; see workbench/COVERAGE.md.",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=coordinates",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
       "states": [
         "collapsed",
         "expanded",
@@ -273,8 +276,8 @@
       "id": "map",
       "title": "Map handles and layers",
       "section": "patterns",
-      "url": "http://127.0.0.1:5187/workbench/?fixture=map",
-      "description": "Actual production UI; synthetic routes, offline grid tiles and search responses. Interactive state transitions are documented in workbench/COVERAGE.md. Use the real controls to enter states; see workbench/COVERAGE.md.",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=map",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
       "states": [
         "offline tiles",
         "circle guide",
@@ -292,8 +295,8 @@
       "id": "search",
       "title": "Place results",
       "section": "patterns",
-      "url": "http://127.0.0.1:5187/workbench/?fixture=search",
-      "description": "Actual production UI; synthetic routes, offline grid tiles and search responses. Interactive state transitions are documented in workbench/COVERAGE.md. Use the real controls to enter states; see workbench/COVERAGE.md.",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=search",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
       "states": [
         "empty input",
         "disabled submit",
@@ -310,8 +313,8 @@
       "id": "search-empty",
       "title": "No places found",
       "section": "patterns",
-      "url": "http://127.0.0.1:5187/workbench/?fixture=search-empty",
-      "description": "Actual production UI; synthetic routes, offline grid tiles and search responses. Interactive state transitions are documented in workbench/COVERAGE.md. Use the real controls to enter states; see workbench/COVERAGE.md.",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=search-empty",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
       "states": [
         "empty input",
         "disabled submit",
@@ -328,8 +331,8 @@
       "id": "search-error",
       "title": "Search service error",
       "section": "patterns",
-      "url": "http://127.0.0.1:5187/workbench/?fixture=search-error",
-      "description": "Actual production UI; synthetic routes, offline grid tiles and search responses. Interactive state transitions are documented in workbench/COVERAGE.md. Use the real controls to enter states; see workbench/COVERAGE.md.",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=search-error",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
       "states": [
         "empty input",
         "disabled submit",
@@ -346,8 +349,8 @@
       "id": "search-loading",
       "title": "Pending search and cancellation",
       "section": "patterns",
-      "url": "http://127.0.0.1:5187/workbench/?fixture=search-loading",
-      "description": "Actual production UI; synthetic routes, offline grid tiles and search responses. Interactive state transitions are documented in workbench/COVERAGE.md. Use the real controls to enter states; see workbench/COVERAGE.md.",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=search-loading",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
       "states": [
         "empty input",
         "disabled submit",
@@ -364,8 +367,8 @@
       "id": "no-loop",
       "title": "No eligible loop",
       "section": "screens",
-      "url": "http://127.0.0.1:5187/workbench/?fixture=no-loop",
-      "description": "Actual production error/status branch with deterministic initial state. Historical budget/map states retain the current routing-mode heading; no provider call.",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=no-loop",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
       "states": [
         "error",
         "status",
@@ -377,8 +380,8 @@
       "id": "shape-tolerance",
       "title": "Circle fit unavailable",
       "section": "screens",
-      "url": "http://127.0.0.1:5187/workbench/?fixture=shape-tolerance",
-      "description": "Actual production error/status branch with deterministic initial state. Historical budget/map states retain the current routing-mode heading; no provider call.",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=shape-tolerance",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
       "states": [
         "error",
         "status",
@@ -390,8 +393,8 @@
       "id": "search-stopped",
       "title": "Search budget stopped",
       "section": "screens",
-      "url": "http://127.0.0.1:5187/workbench/?fixture=search-stopped",
-      "description": "Actual production error/status branch with deterministic initial state. Historical budget/map states retain the current routing-mode heading; no provider call.",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=search-stopped",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
       "states": [
         "error",
         "status",
@@ -403,8 +406,8 @@
       "id": "planning-stopped",
       "title": "Planning budget stopped",
       "section": "screens",
-      "url": "http://127.0.0.1:5187/workbench/?fixture=planning-stopped",
-      "description": "Actual production error/status branch with deterministic initial state. Historical budget/map states retain the current routing-mode heading; no provider call.",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=planning-stopped",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
       "states": [
         "error",
         "status",
@@ -416,8 +419,8 @@
       "id": "map-error",
       "title": "Map service error",
       "section": "screens",
-      "url": "http://127.0.0.1:5187/workbench/?fixture=map-error",
-      "description": "Actual production error/status branch with deterministic initial state. Historical budget/map states retain the current routing-mode heading; no provider call.",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=map-error",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
       "states": [
         "error",
         "status",
@@ -429,8 +432,8 @@
       "id": "map-download",
       "title": "Map download stopped",
       "section": "screens",
-      "url": "http://127.0.0.1:5187/workbench/?fixture=map-download",
-      "description": "Actual production error/status branch with deterministic initial state. Historical budget/map states retain the current routing-mode heading; no provider call.",
+      "url": "http://127.0.0.1:5197/workbench/?fixture=map-download",
+      "description": "Redesigned production UI using synthetic routes, offline map tiles and search responses where relevant. No provider calls.",
       "states": [
         "error",
         "status",
@@ -440,12 +443,26 @@
     }
   ],
   "inventory": "inventory.json",
+  "direction": {
+    "status": "draft",
+    "product": "Draw a circle, then find a rideable loop close to it.",
+    "character": "Precise, playful and high-contrast.",
+    "world": "Violet on light lavender; electric lime on dark ink.",
+    "signature": "The glowing route ring and outward Size chevron. Buttons stay flat.",
+    "moments": [
+      "Landing lap becomes a route",
+      "Ring and S handles on the planner"
+    ]
+  },
   "registrySnapshot": {
     "authority": "App-owned design collection, tokens and optional inventory",
-    "baseRevision": "f84c7f80dbd115da710fca04e3267e4c96709442",
-    "inventorySha256": "a5fa3f7e36d78c16d1ee802a7e3ad0064b54ed8ba42ce28e257229504499fca4",
-    "tokenSha256": "1ff86a3f92bbe4b58a500ced27c54481c432965066b89d19ce06b23f5a291910",
+    "baseRevision": null,
+    "inventorySha256": "21e65b46b6ba37ae5d9e569f762bca816e3f222c864496b888eff038e7a57894",
+    "tokenSha256": "b566dc36a3ee2045e3e12d66028daf9c197874758e0ae5e4eaecc4eed035d7a2",
     "integrationStatus": "unpublished-local-snapshot",
-    "integrationRevision": null
+    "integrationRevision": null,
+    "withheldRevisions": [
+      "baseRevision"
+    ]
   }
 }

@@ -2,15 +2,19 @@
 
 ## Direction
 
-- **Product:** Plans a loop route on the map that stays as close as it can to a circle of the radius you choose.
-- **Character:** practical, outdoorsy, precise
-- **World:** A paper trail map on a table: cream sheet, a moss green line and a rust start marker.
-- **Moments:** The route drawn on the map, with its handles
-- **Signature:** The rust start marker against the green route.
+- **Product:** Draw a circle, then find a rideable loop close to it.
+- **Character:** Precise, playful and high-contrast.
+- **World:** Violet on light lavender; electric lime on dark ink.
+- **Moments:** Landing lap becomes a route; Ring and S handles on the planner
+- **Signature:** The glowing route ring and outward Size chevron. Buttons stay flat.
 
 Draft, not yet reviewed by the owner. Treat it as a starting point.
 
-The application owns its appearance, components and behavior. This workbench is a one-way snapshot, not an editor or a second source of truth. In an authorized checkout, read its AGENTS.md and design-system.md (or DESIGN.md when no dedicated guide exists) before editing. Reuse real components and semantic tokens, update synthetic fixtures, run the app checks, then explicitly refresh this snapshot. Do not edit the snapshot to change the application.
+Great Circle’s redesign uses violet for focus and wayfinding on a light lavender surface. The dark mode uses an ink surface and a lime accent. The ring, directional chevron and start marker link the landing illustration to the planner.
+
+Foundations shows the two standard modes. The real Appearance control in fixtures retains the app’s four color-presentation choices, including high contrast. Those options do not change the actual map tiles.
+
+The offline workbench renders the app’s landing, route planner and controls with synthetic search, map tiles and route geometry. It is not for navigation and does not call live providers or save selections.
 
 Supported study/app themes: light, dark. Contract schema: 1.
 
@@ -20,82 +24,67 @@ Keep semantic controls, visible keyboard focus, meaningful labels and reduced-mo
 
 | Theme | CSS variable | Type | Value |
 | --- | --- | --- | --- |
-| light | --ds-color-background | color | #f6f3eb |
-| light | --ds-color-surface | color | #fffdf7 |
-| light | --ds-color-raised | color | #e6e5d9 |
-| light | --ds-color-text | color | #302e28 |
-| light | --ds-color-text-muted | color | #625e51 |
-| light | --ds-color-border | color | #827c6b |
-| light | --ds-color-accent | color | #435f4b |
-| light | --ds-color-on-accent | color | #fffdf7 |
-| light | --ds-color-accent-bg | color | #e2e9df |
-| light | --ds-color-start | color | #8a432d |
-| light | --ds-color-warning | color | #79531b |
-| light | --ds-color-warning-bg | color | #fff0c9 |
-| light | --ds-color-danger | color | #9b303f |
-| light | --ds-color-danger-bg | color | #ffe9eb |
-| light | --ds-color-map-bg | color | #deded5 |
-| light | --ds-color-map-ink | color | #192d40 |
-| light | --ds-color-map-start | color | #8a432d |
-| dark | --ds-color-background | color | #20231f |
-| dark | --ds-color-surface | color | #2b302a |
-| dark | --ds-color-raised | color | #394038 |
-| dark | --ds-color-text | color | #f6f3eb |
-| dark | --ds-color-text-muted | color | #c4c5b8 |
-| dark | --ds-color-border | color | #929887 |
-| dark | --ds-color-accent | color | #b7d0b4 |
-| dark | --ds-color-on-accent | color | #20231f |
-| dark | --ds-color-accent-bg | color | #394b3a |
-| dark | --ds-color-start | color | #f3b59b |
-| dark | --ds-color-warning | color | #f7d58d |
-| dark | --ds-color-warning-bg | color | #4a3c21 |
-| dark | --ds-color-danger | color | #ffbdc7 |
-| dark | --ds-color-danger-bg | color | #542d36 |
-| dark | --ds-color-map-bg | color | #30372e |
-| red-green | --ds-color-accent | color | #155596 |
-| red-green | --ds-color-accent-bg | color | #e3edf7 |
-| red-green | --ds-color-start | color | #8e4300 |
-| red-green | --ds-color-map-ink | color | #134a81 |
-| red-green | --ds-color-map-start | color | #8e4300 |
-| dark-red-green | --ds-color-accent | color | #9ccfff |
-| dark-red-green | --ds-color-accent-bg | color | #263f58 |
-| dark-red-green | --ds-color-start | color | #ffc48b |
-| blue-yellow | --ds-color-accent | color | #873868 |
-| blue-yellow | --ds-color-accent-bg | color | #f6e4ee |
-| blue-yellow | --ds-color-start | color | #00665b |
-| blue-yellow | --ds-color-map-ink | color | #7c225a |
-| blue-yellow | --ds-color-map-start | color | #00665b |
-| dark-blue-yellow | --ds-color-accent | color | #f4b8dc |
-| dark-blue-yellow | --ds-color-accent-bg | color | #503346 |
-| dark-blue-yellow | --ds-color-start | color | #8edecf |
-| high-contrast | --ds-color-background | color | #fffdf7 |
-| high-contrast | --ds-color-surface | color | #fffdf7 |
-| high-contrast | --ds-color-raised | color | #fffdf7 |
-| high-contrast | --ds-color-text | color | #181818 |
-| high-contrast | --ds-color-text-muted | color | #303030 |
-| high-contrast | --ds-color-border | color | #181818 |
-| high-contrast | --ds-color-accent | color | #181818 |
-| high-contrast | --ds-color-on-accent | color | #fffdf7 |
-| high-contrast | --ds-color-accent-bg | color | #eeeae0 |
-| high-contrast | --ds-color-start | color | #181818 |
-| high-contrast | --ds-color-map-ink | color | #181818 |
-| high-contrast | --ds-color-map-start | color | #181818 |
-| dark-high-contrast | --ds-color-background | color | #111 |
-| dark-high-contrast | --ds-color-surface | color | #111 |
-| dark-high-contrast | --ds-color-raised | color | #111 |
-| dark-high-contrast | --ds-color-text | color | #fffdf7 |
-| dark-high-contrast | --ds-color-text-muted | color | #fffdf7 |
-| dark-high-contrast | --ds-color-border | color | #fffdf7 |
-| dark-high-contrast | --ds-color-accent | color | #fffdf7 |
-| dark-high-contrast | --ds-color-on-accent | color | #111 |
-| dark-high-contrast | --ds-color-accent-bg | color | #303030 |
-| dark-high-contrast | --ds-color-start | color | #fffdf7 |
+| light | --ds-type-font-family | fontFamily | 'Jost Variable', 'Jost', 'Futura', 'Century Gothic', ui-sans-serif, system-ui, sans-serif |
+| light | --ds-color-background | color | #f1eff8 |
+| light | --ds-color-surface | color | #ffffff |
+| light | --ds-color-raised | color | #e6e3f1 |
+| light | --ds-color-text | color | #0d0b14 |
+| light | --ds-color-text-muted | color | #55506b |
+| light | --ds-color-border | color | #77718f |
+| light | --ds-color-hairline | color | #d9d5e8 |
+| light | --ds-color-accent | color | #4a2bd6 |
+| light | --ds-color-on-accent | color | #ffffff |
+| light | --ds-color-accent-bg | color | #e8e3ff |
+| light | --ds-color-pop | color | #0d0b14 |
+| light | --ds-color-on-pop | color | #d4ff3d |
+| light | --ds-color-start | color | #c2134f |
+| light | --ds-color-warning | color | #7a4b00 |
+| light | --ds-color-warning-bg | color | #fff0c4 |
+| light | --ds-color-danger | color | #a3142f |
+| light | --ds-color-danger-bg | color | #ffe5ea |
+| light | --ds-color-map-bg | color | #e4e2ec |
+| light | --ds-color-map-ink | color | #0d0b14 |
+| light | --ds-color-map-halo | color | #d4ff3d |
+| light | --ds-color-map-start | color | #c2134f |
+| light | --ds-effect-lift | string | 0 1px 2px rgb(13 11 20 / .08), 0 10px 30px rgb(13 11 20 / .1) |
+| light | --ds-effect-tile-filter | string | grayscale(.55) contrast(.96) brightness(1.03) |
+| light | --ds-color-brand-volt | color | #d4ff3d |
+| light | --ds-color-brand-infrared | color | #ff4f87 |
+| light | --ds-color-brand-ultraviolet | color | #6a4dff |
+| dark | --ds-type-font-family | fontFamily | 'Jost Variable', 'Jost', 'Futura', 'Century Gothic', ui-sans-serif, system-ui, sans-serif |
+| dark | --ds-color-background | color | #0d0b14 |
+| dark | --ds-color-surface | color | #16131f |
+| dark | --ds-color-raised | color | #221e30 |
+| dark | --ds-color-text | color | #f6f4ff |
+| dark | --ds-color-text-muted | color | #b9b4d0 |
+| dark | --ds-color-border | color | #807aa6 |
+| dark | --ds-color-hairline | color | #2c2740 |
+| dark | --ds-color-accent | color | #d4ff3d |
+| dark | --ds-color-on-accent | color | #0d0b14 |
+| dark | --ds-color-accent-bg | color | #283112 |
+| dark | --ds-color-pop | color | #d4ff3d |
+| dark | --ds-color-on-pop | color | #0d0b14 |
+| dark | --ds-color-start | color | #ff6b9a |
+| dark | --ds-color-warning | color | #ffd36b |
+| dark | --ds-color-warning-bg | color | #3a2e12 |
+| dark | --ds-color-danger | color | #ff9aa8 |
+| dark | --ds-color-danger-bg | color | #3d1620 |
+| dark | --ds-color-map-bg | color | #14121c |
+| dark | --ds-color-map-ink | color | #d4ff3d |
+| dark | --ds-color-map-halo | color | #0d0b14 |
+| dark | --ds-color-map-start | color | #ff6b9a |
+| dark | --ds-effect-lift | string | 0 1px 2px rgb(0 0 0 / .5), 0 16px 40px rgb(0 0 0 / .45) |
+| dark | --ds-effect-tile-filter | string | invert(1) hue-rotate(180deg) saturate(.5) brightness(1.15) contrast(.85) |
+| dark | --ds-color-brand-volt | color | #d4ff3d |
+| dark | --ds-color-brand-infrared | color | #ff4f87 |
+| dark | --ds-color-brand-ultraviolet | color | #6a4dff |
 
 ## Fixtures
 
 | Name | Section | States |
 | --- | --- | --- |
-| Appearance | components | light, dark, four palettes, dialog open, keyboard focus, dismiss, reopen, blocked storage, OS theme, eight theme/palette combinations, desktop, mobile |
+| Landing | screens | light, dark, desktop, mobile |
+| Appearance | components | light, dark, accessibility palettes, dialog open, keyboard focus, dismiss, desktop, mobile |
 | Numeric input | components | default, invalid, focus, commit, Escape restore |
 | Radius editor | components | default, editing, invalid, disabled, focus, commit, cancel, repeated edit |
 | Disabled radius | components | default, editing, invalid, disabled, focus, commit, cancel, repeated edit |
